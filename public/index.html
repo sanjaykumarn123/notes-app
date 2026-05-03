@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Container -->
+        <div id="auth-container" class="auth-container">
+            <div class="auth-box">
+                <h1>Notes App</h1>
+                
+                <!-- Login Form -->
+                <div id="login-form" class="form-section">
+                    <h2>Login</h2>
+                    <form id="login-form-element">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="javascript:void(0)" onclick="showSignup()">Sign up</a></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="form-section hidden">
+                    <h2>Sign Up</h2>
+                    <form id="signup-form-element">
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                        <input type="password" id="signup-password" placeholder="Password" required minlength="6">
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </form>
+                    <p>Already have an account? <a href="javascript:void(0)" onclick="showLogin()">Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Container (hidden until logged in) -->
+        <div id="app-container" class="app-container hidden">
+            <header>
+                <h1>My Notes</h1>
+                <div class="user-info">
+                    <span id="username-display"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </header>
+
+            <main>
+                <!-- Add Note Form -->
+                <div class="note-form">
+                    <input type="text" id="note-title" placeholder="Note Title">
+                    <textarea id="note-content" placeholder="Write your note here..."></textarea>
+                    <button onclick="addNote()" class="btn btn-primary">Add Note</button>
+                </div>
+
+                <!-- Notes Grid -->
+                <div id="notes-grid" class="notes-grid">
+                    <!-- Notes will be loaded here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Edit Note</h2>
+                <input type="text" id="edit-title" placeholder="Note Title">
+                <textarea id="edit-content" placeholder="Write your note here..."></textarea>
+                <div class="modal-buttons">
+                    <button onclick="saveEdit()" class="btn btn-primary">Save</button>
+                    <button onclick="closeEditModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
